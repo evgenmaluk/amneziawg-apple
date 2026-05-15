@@ -96,6 +96,18 @@ class PacketTunnelSettingsGenerator {
         if let specialJunk5 = tunnelConfiguration.interface.specialJunk5 {
             wgSettings.append("i5=\(specialJunk5)\n")
         }
+        if let itime = tunnelConfiguration.interface.itime {
+            wgSettings.append("itime=\(itime)\n")
+        }
+        if let j1 = tunnelConfiguration.interface.j1 {
+            wgSettings.append("j1=\(j1)\n")
+        }
+        if let j2 = tunnelConfiguration.interface.j2 {
+            wgSettings.append("j2=\(j2)\n")
+        }
+        if let j3 = tunnelConfiguration.interface.j3 {
+            wgSettings.append("j3=\(j3)\n")
+        }
         if !tunnelConfiguration.peers.isEmpty {
             wgSettings.append("replace_peers=true\n")
         }

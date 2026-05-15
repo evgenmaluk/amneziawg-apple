@@ -94,6 +94,10 @@ extension TunnelConfiguration {
                         "i3",
                         "i4",
                         "i5",
+                        "itime",
+                        "j1",
+                        "j2",
+                        "j3",
                     ]
                     let peerSectionKeys: Set<String> = ["publickey", "presharedkey", "allowedips", "endpoint", "persistentkeepalive"]
                     if parserState == .inInterfaceSection {
@@ -200,6 +204,18 @@ extension TunnelConfiguration {
         }
         if let specialJunk5 = interface.specialJunk5 {
             output.append("I5 = \(specialJunk5)\n")
+        }
+        if let itime = interface.itime {
+            output.append("Itime = \(itime)\n")
+        }
+        if let j1 = interface.j1 {
+            output.append("J1 = \(j1)\n")
+        }
+        if let j2 = interface.j2 {
+            output.append("J2 = \(j2)\n")
+        }
+        if let j3 = interface.j3 {
+            output.append("J3 = \(j3)\n")
         }
         if !interface.addresses.isEmpty {
             let addressString = interface.addresses.map { $0.stringRepresentation }.joined(separator: ", ")
@@ -347,6 +363,21 @@ extension TunnelConfiguration {
         }
         if let specialJunk5String = attributes["i5"] {
             interface.specialJunk5 = specialJunk5String
+        }
+        if let itimeString = attributes["itime"] {
+            guard let itime = UInt32(itimeString) else {
+                throw ParseError.interfaceHasInvalidCustomParam(itimeString)
+            }
+            interface.itime = itime
+        }
+        if let j1String = attributes["j1"] {
+            interface.j1 = j1String
+        }
+        if let j2String = attributes["j2"] {
+            interface.j2 = j2String
+        }
+        if let j3String = attributes["j3"] {
+            interface.j3 = j3String
         }
         return interface
     }

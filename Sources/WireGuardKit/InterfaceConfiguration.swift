@@ -27,6 +27,11 @@ public struct InterfaceConfiguration {
     public var specialJunk3: String?
     public var specialJunk4: String?
     public var specialJunk5: String?
+    // AmneziaWG 2.0 (added Feb 2026)
+    public var itime: UInt32?           // automatic re-key interval seconds
+    public var j1: String?              // additional special junk #1 (format "magic:size")
+    public var j2: String?
+    public var j3: String?
 
     public init(privateKey: PrivateKey) {
         self.privateKey = privateKey
@@ -59,6 +64,10 @@ extension InterfaceConfiguration: Equatable {
             lhs.specialJunk2 == rhs.specialJunk2 &&
             lhs.specialJunk3 == rhs.specialJunk3 &&
             lhs.specialJunk4 == rhs.specialJunk4 &&
-            lhs.specialJunk5 == rhs.specialJunk5
+            lhs.specialJunk5 == rhs.specialJunk5 &&
+            lhs.itime == rhs.itime &&
+            lhs.j1 == rhs.j1 &&
+            lhs.j2 == rhs.j2 &&
+            lhs.j3 == rhs.j3
     }
 }
